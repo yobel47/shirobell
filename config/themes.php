@@ -159,6 +159,36 @@ return [
             ],
             'swatch' => ['#f5efe4', '#3f2a1d', '#b98d4f'],
         ],
+        'kotak-kado' => [
+            'category' => 'pastel',
+            'font_aliases' => ['jost', 'dm-serif-display', 'great-vibes'],
+            'variants' => [
+                'pink' => ['name' => 'Merah Muda', 'colors' => []],
+                'mint' => ['name' => 'Mint', 'colors' => ['kk-cream' => '#f1f7f3', 'kk-blush' => '#d6eadf', 'kk-rose' => '#3f8a6f', 'kk-deep' => '#1f4337', 'kk-ink' => '#22342c', 'kk-gold' => '#c49a5f']],
+                'lilac' => ['name' => 'Lilac', 'colors' => ['kk-cream' => '#f6f3fa', 'kk-blush' => '#e3dcf0', 'kk-rose' => '#7d5fb0', 'kk-deep' => '#3a2a58', 'kk-ink' => '#2e2840', 'kk-gold' => '#c7a26a']],
+            ],
+            'swatch' => ['#fbf4f2', '#c2566c', '#cf9f6a'],
+        ],
+        'pintu-gebyok' => [
+            'category' => 'adat',
+            'font_aliases' => ['montserrat', 'cinzel', 'pinyon-script'],
+            'variants' => [
+                'jati' => ['name' => 'Jati Emas', 'colors' => []],
+                'hitam' => ['name' => 'Eboni', 'colors' => ['pg-cream' => '#f5f0e6', 'pg-blush' => '#e4dacb', 'pg-rose' => '#5a3f2c', 'pg-deep' => '#1f1610', 'pg-ink' => '#241c15', 'pg-gold' => '#c8a050']],
+                'hijau' => ['name' => 'Hijau Pupus', 'colors' => ['pg-cream' => '#f3f1e6', 'pg-blush' => '#dfdcc4', 'pg-rose' => '#5d6b3a', 'pg-deep' => '#2c3520', 'pg-ink' => '#2a2e22', 'pg-gold' => '#bf9c4c']],
+            ],
+            'swatch' => ['#f6efe3', '#3a2414', '#c9a04f'],
+        ],
+        'kartu-popup' => [
+            'category' => 'floral',
+            'font_aliases' => ['josefin-sans', 'bodoni-moda', 'alex-brush'],
+            'variants' => [
+                'persik' => ['name' => 'Persik', 'colors' => []],
+                'sage' => ['name' => 'Sage', 'colors' => ['pu-cream' => '#f7f8f2', 'pu-blush' => '#e1e9d7', 'pu-rose' => '#b0617a', 'pu-deep' => '#3f5240', 'pu-ink' => '#2b322c', 'pu-gold' => '#c4a062']],
+                'biru' => ['name' => 'Biru Senja', 'colors' => ['pu-cream' => '#f5f7fa', 'pu-blush' => '#dde6f1', 'pu-rose' => '#5a7aa8', 'pu-deep' => '#2e3d55', 'pu-ink' => '#262d3a', 'pu-gold' => '#c9a463']],
+            ],
+            'swatch' => ['#fbf6ef', '#c76a50', '#3d4a3a'],
+        ],
 
         // Engine themes: Adat & Tradisional.
         'kawung-ayu' => [

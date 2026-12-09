@@ -25,6 +25,9 @@ class ThemeRegistry
         'tirai-beludru' => ['bg' => '#f8f3ea', 'accent' => '#8e1b2c', 'ink' => '#2b1d1a', 'primary' => '#3d0a16'],
         'lipat-tiga' => ['bg' => '#f6f4ef', 'accent' => '#5f7356', 'ink' => '#2c312a', 'primary' => '#33402f'],
         'buku-kenangan' => ['bg' => '#f5efe4', 'accent' => '#8a5a3b', 'ink' => '#33281f', 'primary' => '#3f2a1d'],
+        'pintu-gebyok' => ['bg' => '#f6efe3', 'accent' => '#87532a', 'ink' => '#2e2418', 'primary' => '#3a2414'],
+        'kartu-popup' => ['bg' => '#fbf6ef', 'accent' => '#c76a50', 'ink' => '#2f342f', 'primary' => '#3d4a3a'],
+        'kotak-kado' => ['bg' => '#fbf4f2', 'accent' => '#c2566c', 'ink' => '#3d2a2f', 'primary' => '#5a2a36'],
     ];
 
     /** Shared tokens of engine themes, mapped to --color-t-{token}. */

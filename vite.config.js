@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/themes/rose-garden.css', 'resources/css/themes/classic-gold.css', 'resources/css/themes/sage-minimalist.css', 'resources/css/themes/gapura-senja.css', 'resources/css/themes/amplop-lilin.css', 'resources/css/themes/tirai-beludru.css', 'resources/css/themes/lipat-tiga.css', 'resources/css/themes/buku-kenangan.css', 'resources/css/themes/engine.css', 'resources/js/checkin.js', 'resources/js/canvas-editor.js'],
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/themes/rose-garden.css', 'resources/css/themes/classic-gold.css', 'resources/css/themes/sage-minimalist.css', 'resources/css/themes/gapura-senja.css', 'resources/css/themes/amplop-lilin.css', 'resources/css/themes/tirai-beludru.css', 'resources/css/themes/lipat-tiga.css', 'resources/css/themes/buku-kenangan.css', 'resources/css/themes/kotak-kado.css', 'resources/css/themes/pintu-gebyok.css', 'resources/css/themes/kartu-popup.css', 'resources/css/themes/engine.css', 'resources/js/checkin.js', 'resources/js/canvas-editor.js'],
             refresh: true,
             fonts: [
                 // Preloads are emitted per page: @fonts($aliases) keeps only the
