@@ -64,10 +64,13 @@ class ThemesTest extends TestCase
 
     public function test_landing_lists_active_themes_with_demo_links(): void
     {
+        // The landing shows the first eight themes in catalog order.
+        $shown = Theme::query()->available()->get()->filter->hasView()->take(8);
+
         $this->get('/')
             ->assertOk()
-            ->assertSee(['Rose Garden', 'Classic Gold', 'Sage Minimalist'])
-            ->assertSee(route('themes.demo', 'classic-gold'), false);
+            ->assertSee($shown->pluck('name')->all())
+            ->assertSee(route('themes.demo', $shown->first()->slug), false);
     }
 
     public function test_main_domain_routes_do_not_answer_on_subdomains(): void

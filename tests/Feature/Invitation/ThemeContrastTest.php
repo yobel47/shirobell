@@ -56,7 +56,7 @@ class ThemeContrastTest extends TestCase
     {
         $defaults = (new \ReflectionClassConstant(ThemeRegistry::class, 'LEGACY_DEFAULTS'))->getValue();
         $tokens = ['bg' => 'cream', 'accent' => 'rose', 'ink' => 'ink', 'primary' => 'deep'];
-        $prefixes = ['rose-garden' => 'rg', 'classic-gold' => 'cg', 'sage-minimalist' => 'sm'];
+        $prefixes = ['rose-garden' => 'rg', 'classic-gold' => 'cg', 'sage-minimalist' => 'sm', 'gapura-senja' => 'gs', 'amplop-lilin' => 'al', 'tirai-beludru' => 'tb', 'lipat-tiga' => 'lt', 'buku-kenangan' => 'bk', 'kotak-kado' => 'kk', 'pintu-gebyok' => 'pg', 'kartu-popup' => 'pu'];
 
         foreach ($defaults as $slug => $colors) {
             $css = file_get_contents(resource_path("css/themes/{$slug}.css"));

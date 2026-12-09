@@ -68,6 +68,67 @@
                 <path d="M8 14 C 22 6 36 6 50 14 S 78 22 92 14 S 120 6 134 14 S 162 22 176 14 S 204 6 216 14"/>
                 <path d="M40 22 C 54 16 68 16 82 22 M142 22 C 156 16 170 16 184 22" stroke-width="0.8"/>
                 @break
+            @case('dayak')
+                <path d="M8 16 H72 M152 16 H216"/>
+                <path d="M112 4 L122 16 L112 28 L102 16 Z"/>
+                <path d="M102 16 C 92 16 86 10 88 4 C 90 0 96 1 96 5 C 96 8 93 9 92 7 M122 16 C 132 16 138 22 136 28 C 134 32 128 31 128 27 C 128 24 131 23 132 25"/>
+                <path d="M72 16 C 78 10 84 12 84 16 M152 16 C 146 22 140 20 140 16"/>
+                <circle cx="112" cy="16" r="2" fill="currentColor"/>
+                @break
+            @case('toraja')
+                <path d="M8 16 H84 M140 16 H216"/>
+                <circle cx="112" cy="16" r="8"/>
+                <circle cx="112" cy="16" r="3" fill="currentColor"/>
+                <path d="M112 2 V6 M112 26 V30 M98 16 H102 M122 16 H126 M102 6 L105 9 M122 6 L119 9 M102 26 L105 23 M122 26 L119 23"/>
+                @foreach ([64, 76, 148, 160] as $x)
+                    <path d="M{{ $x }} 12 h6 v8 h-6z" @if ($loop->even) fill="currentColor" @endif/>
+                @endforeach
+                @break
+            @case('celestial')
+                <path d="M8 16 H80 M144 16 H216" stroke-width="0.8"/>
+                <path d="M118 6 A11 11 0 1 0 118 26 A8 8 0 1 1 118 6 Z" fill="currentColor" fill-opacity="0.25"/>
+                <path d="M128 12 L129 15 L132 16 L129 17 L128 20 L127 17 L124 16 L127 15 Z" fill="currentColor"/>
+                @foreach ([[88, 12], [94, 22], [140, 10], [62, 16], [162, 16]] as [$x, $y])
+                    <circle cx="{{ $x }}" cy="{{ $y }}" r="1.3" fill="currentColor" stroke="none"/>
+                @endforeach
+                <path d="M62 16 L88 12 L94 22 M140 10 L162 16" stroke-width="0.5" stroke-dasharray="2 2"/>
+                @break
+            @case('boho')
+                <path d="M8 26 H80 M144 26 H216"/>
+                <path d="M88 26 A24 24 0 0 1 136 26 M96 26 A16 16 0 0 1 128 26 M104 26 A8 8 0 0 1 120 26"/>
+                <path d="M80 26 C 74 16 66 10 56 8 M80 26 C 72 22 64 22 58 24 M144 26 C 150 16 158 10 168 8 M144 26 C 152 22 160 22 166 24"/>
+                @foreach ([[60, 10], [64, 13], [68, 16], [164, 10], [160, 13], [156, 16]] as [$x, $y])
+                    <path d="M{{ $x }} {{ $y }} l3 -4" stroke-width="0.8"/>
+                @endforeach
+                @break
+            @case('geometric')
+                <path d="M8 16 H86 M138 16 H216"/>
+                <path d="M112 4 L124 16 L112 28 L100 16 Z"/>
+                <rect x="106" y="10" width="12" height="12"/>
+                <circle cx="112" cy="16" r="2" fill="currentColor"/>
+                <path d="M70 10 L78 16 L70 22 M154 10 L146 16 L154 22" stroke-width="0.9"/>
+                @break
+            @case('ribbon')
+                <path d="M8 16 H92 M132 16 H216"/>
+                <path d="M112 16 C 100 6 90 8 92 16 C 90 24 100 26 112 16 Z M112 16 C 124 6 134 8 132 16 C 134 24 124 26 112 16 Z"/>
+                <path d="M110 18 C 106 24 102 28 98 30 M114 18 C 118 24 122 28 126 30"/>
+                <circle cx="112" cy="16" r="2.4" fill="currentColor"/>
+                @break
+            @case('lace')
+                <path d="M8 12 H216" stroke-width="0.7"/>
+                @for ($x = 8; $x < 216; $x += 12)
+                    <path d="M{{ $x }} 12 A6 6 0 0 0 {{ $x + 12 }} 12"/>
+                    <circle cx="{{ $x + 6 }}" cy="22" r="1" fill="currentColor" stroke="none"/>
+                @endfor
+                <circle cx="112" cy="12" r="4" fill="currentColor" fill-opacity="0.3"/>
+                @break
+            @case('vine')
+                <path d="M8 16 C 30 6 50 26 72 16 S 100 8 112 16 S 140 26 152 16 S 194 6 216 16"/>
+                @foreach ([[36, 12, -1], [84, 12, -1], [140, 20, 1], [188, 20, 1]] as [$x, $y, $d])
+                    <path d="M{{ $x }} {{ $y }} C {{ $x + 2 }} {{ $y - 8 * -$d }} {{ $x + 10 }} {{ $y - 9 * -$d }} {{ $x + 12 }} {{ $y - 6 * -$d }} C {{ $x + 9 }} {{ $y - 1 * -$d }} {{ $x + 4 }} {{ $y }} {{ $x }} {{ $y }} Z" fill="currentColor" fill-opacity="0.3"/>
+                @endforeach
+                <circle cx="112" cy="16" r="2.4" fill="currentColor"/>
+                @break
             @default
                 <path d="M24 16 H100 M124 16 H200"/>
                 <path d="M112 10 L118 16 L112 22 L106 16 Z" fill="currentColor"/>

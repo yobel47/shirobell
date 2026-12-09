@@ -280,6 +280,76 @@
             @endfor
         @endforeach
         @break
+    @case('rumah-betang')
+        {{-- Dayak longhouse on stilts by a river, with hornbill-tipped gables. --}}
+        <path class="fill-t-accent/20" d="M0 168 C120 160 280 160 400 168 V200 H0Z"/>
+        @foreach ([178, 190] as $y)
+            <path class="fill-none stroke-t-primary/30" stroke-width="1.4" d="M0 {{ $y }} C60 {{ $y - 4 }} 120 {{ $y + 4 }} 200 {{ $y }} S340 {{ $y - 4 }} 400 {{ $y }}"/>
+        @endforeach
+        <g class="fill-t-primary/80">
+            <path d="M40 104 L80 70 H320 L360 104Z"/>
+            <path d="M60 104 H340 V136 H60Z"/>
+        </g>
+        @foreach (range(70, 330, 26) as $x)
+            <path class="fill-t-primary/70" d="M{{ $x }} 136 h5 v32 h-5z"/>
+        @endforeach
+        <path class="fill-t-accent/70" d="M60 112 H340 V117 H60Z"/>
+        @foreach (range(78, 322, 22) as $i => $x)
+            <path class="{{ $i % 2 ? 'fill-t-accent/60' : 'fill-t-surface/50' }}" d="M{{ $x }} 121 l6 6 l-6 6 l-6 -6z"/>
+        @endforeach
+        <path class="fill-t-primary/60" d="M180 168 L188 136 H212 L220 168Z"/>
+        <path class="fill-none stroke-t-accent" stroke-width="2" d="M80 70 C72 58 66 56 60 60 C66 62 68 66 66 70 M320 70 C328 58 334 56 340 60 C334 62 332 66 334 70"/>
+        <circle class="fill-t-accent/40" cx="60" cy="36" r="16"/>
+        @break
+    @case('tongkonan')
+        {{-- Toraja house: saddle roof sweeping up like a boat, on a carved base. --}}
+        <path class="fill-t-accent/25" d="M0 150 L60 110 L120 140 L200 100 L280 140 L340 112 L400 150 V200 H0Z"/>
+        <path class="fill-t-accent/20" d="M0 176 C120 168 280 168 400 176 V200 H0Z"/>
+        <path class="fill-t-primary/85" d="M70 40 C120 80 160 84 200 84 C240 84 280 80 330 40 L300 104 H100Z"/>
+        <path class="fill-none stroke-t-accent/70" stroke-width="1.6" d="M84 52 C126 86 164 90 200 90 C236 90 274 86 316 52"/>
+        <path class="fill-t-primary/75" d="M130 104 H270 V140 H130Z"/>
+        <circle class="fill-t-accent/70" cx="200" cy="122" r="11"/>
+        <circle class="fill-t-primary/80" cx="200" cy="122" r="4"/>
+        @foreach (range(0, 315, 45) as $a)
+            <path class="fill-none stroke-t-accent" stroke-width="1.6" d="M{{ 200 + 13 * cos(deg2rad($a)) }} {{ 122 + 13 * sin(deg2rad($a)) }} L{{ 200 + 17 * cos(deg2rad($a)) }} {{ 122 + 17 * sin(deg2rad($a)) }}"/>
+        @endforeach
+        @foreach ([140, 156, 236, 252] as $x)
+            <path class="fill-t-accent/60" d="M{{ $x }} 112 h8 v8 h-8z M{{ $x }} 126 h8 v8 h-8z"/>
+        @endforeach
+        @foreach ([138, 172, 222, 256] as $x)
+            <path class="fill-t-primary/70" d="M{{ $x }} 140 h7 v36 h-7z"/>
+        @endforeach
+        <path class="fill-t-primary/50" d="M110 176 H290 L300 188 H100Z"/>
+        @break
+    @case('bulan')
+        {{-- Night sky: a large crescent moon over rolling hills. --}}
+        <path class="fill-t-accent/40" d="M230 30 A44 44 0 1 0 230 110 A50 50 0 0 1 230 30 Z"/>
+        @foreach ([[40, 30, 1.6], [80, 70, 1.2], [120, 22, 1.8], [150, 90, 1.1], [300, 40, 1.4], [340, 84, 1.8], [372, 20, 1.2], [20, 96, 1.1], [270, 120, 1.2]] as [$x, $y, $r])
+            <circle class="fill-t-accent/80" cx="{{ $x }}" cy="{{ $y }}" r="{{ $r }}"/>
+        @endforeach
+        <path class="fill-t-accent" d="M120 22 L122 28 L128 30 L122 32 L120 38 L118 32 L112 30 L118 28Z M340 84 L341.5 88.5 L346 90 L341.5 91.5 L340 96 L338.5 91.5 L334 90 L338.5 88.5Z"/>
+        <path class="fill-none stroke-t-accent/50" stroke-width="0.8" stroke-dasharray="3 3" d="M40 30 L80 70 L120 22 L150 90"/>
+        <path class="fill-t-primary/30" d="M0 150 C70 120 130 130 200 146 C270 126 340 120 400 140 V200 H0Z"/>
+        <path class="fill-t-primary/60" d="M0 176 C90 154 170 160 240 172 C310 160 360 158 400 166 V200 H0Z"/>
+        @break
+    @case('pampas')
+        {{-- Pampas grass and dried stems in two vases, flanking a rainbow arch. --}}
+        <path class="fill-t-accent/20" d="M0 186 H400 V200 H0Z"/>
+        @foreach ([[76, 'fill-t-accent/30'], [58, 'fill-t-primary/20'], [40, 'fill-t-soft'], [22, 'fill-t-accent/40']] as [$r, $cls])
+            <path class="{{ $cls }}" d="M{{ 200 - $r }} 186 A{{ $r }} {{ $r }} 0 0 1 {{ 200 + $r }} 186Z"/>
+        @endforeach
+        @foreach ([[70, 1], [330, -1]] as [$x, $d])
+            <path class="fill-t-primary/70" d="M{{ $x - 16 }} 186 C{{ $x - 22 }} 166 {{ $x - 14 }} 152 {{ $x - 8 }} 148 H{{ $x + 8 }} C{{ $x + 14 }} 152 {{ $x + 22 }} 166 {{ $x + 16 }} 186Z"/>
+            @foreach ([[-40, 30], [-14, 8], [12, 18], [36, 44]] as [$dx, $top])
+                @php $tx = $x + $dx * $d; @endphp
+                <path class="fill-none stroke-t-primary/50" stroke-width="1.4" d="M{{ $x }} 150 C{{ $x + $dx * $d * 0.3 }} 110 {{ $tx }} {{ $top + 50 }} {{ $tx }} {{ $top + 30 }}"/>
+                <path class="fill-t-accent/45" d="M{{ $tx }} {{ $top }} C{{ $tx + 10 }} {{ $top + 14 }} {{ $tx + 10 }} {{ $top + 36 }} {{ $tx }} {{ $top + 46 }} C{{ $tx - 10 }} {{ $top + 36 }} {{ $tx - 10 }} {{ $top + 14 }} {{ $tx }} {{ $top }}Z"/>
+                @for ($k = 0; $k < 5; $k++)
+                    <path class="fill-none stroke-t-surface/50" stroke-width="0.8" d="M{{ $tx }} {{ $top + 8 + $k * 8 }} l-5 -4 M{{ $tx }} {{ $top + 8 + $k * 8 }} l5 -4"/>
+                @endfor
+            @endforeach
+        @endforeach
+        @break
     @default
 @endswitch
 </svg>

@@ -1,0 +1,318 @@
+@import 'tailwindcss' source(none);
+@import './craft.css';
+
+@source '../../views/themes/pintu-gebyok';
+@source '../../views/components/invitation';
+
+/* Pintu Gebyok: a carved Javanese teak screen. Four leaves fold back in
+   pairs like a bi-fold door, lamplight spills out and we walk through.
+   Janur garlands, gunungan dividers, carved frames, and "doors part"
+   reveals. Transform/opacity/clip-path only. */
+@theme {
+    --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Cinzel', ui-serif, Georgia, serif;
+    --font-script: 'Pinyon Script', cursive;
+
+    --color-pg-cream: #f6efe3;
+    --color-pg-blush: #e8d9be;
+    --color-pg-rose: #87532a;
+    --color-pg-deep: #3a2414;
+    --color-pg-ink: #2e2418;
+    --color-pg-gold: #c9a04f;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    --tc-primary: var(--color-pg-deep);
+    --tc-accent: var(--color-pg-rose);
+    --tc-ink: var(--color-pg-ink);
+    --tc-bg: var(--color-pg-cream);
+    --tc-soft: var(--color-pg-blush);
+    --tc-surface: #fffaf1;
+    --tc-on: #ffffff;
+    --pg-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --pg-swing: cubic-bezier(0.6, 0.02, 0.25, 1);
+    --pg-teak: color-mix(in oklab, var(--color-pg-rose) 80%, var(--color-pg-deep));
+    --pg-teak-dark: color-mix(in oklab, var(--color-pg-deep) 85%, black);
+    /* Fine vertical grain over a teak tone. */
+    --pg-grain:
+        repeating-linear-gradient(90deg, rgb(0 0 0 / 0.09) 0 1px, transparent 1px 4px, rgb(255 255 255 / 0.04) 4px 5px, transparent 5px 9px),
+        repeating-linear-gradient(90deg, transparent 0 37px, rgb(0 0 0 / 0.12) 37px 39px, transparent 39px 61px);
+}
+
+/* Batik kawung, very faint, on the paper. */
+.pg-kawung {
+    background:
+        radial-gradient(ellipse 7px 12px at 50% 0, color-mix(in oklab, var(--color-pg-gold) 8%, transparent) 98%, transparent) 0 0 / 34px 34px,
+        radial-gradient(ellipse 7px 12px at 50% 100%, color-mix(in oklab, var(--color-pg-gold) 8%, transparent) 98%, transparent) 0 0 / 34px 34px,
+        radial-gradient(ellipse 12px 7px at 0 50%, color-mix(in oklab, var(--color-pg-gold) 8%, transparent) 98%, transparent) 0 0 / 34px 34px,
+        radial-gradient(ellipse 12px 7px at 100% 50%, color-mix(in oklab, var(--color-pg-gold) 8%, transparent) 98%, transparent) 0 0 / 34px 34px,
+        var(--color-pg-cream);
+}
+
+/* Dark carved-wood wall. */
+.pg-wall {
+    background:
+        radial-gradient(80% 60% at 50% 40%, rgb(255 190 110 / 0.16), transparent 70%),
+        radial-gradient(ellipse 7px 12px at 50% 0, rgb(255 210 140 / 0.06) 98%, transparent) 0 0 / 34px 34px,
+        radial-gradient(ellipse 12px 7px at 0 50%, rgb(255 210 140 / 0.06) 98%, transparent) 0 0 / 34px 34px,
+        var(--pg-grain),
+        var(--pg-teak-dark);
+}
+
+.pg-gilt {
+    color: color-mix(in oklab, var(--color-pg-gold) 85%, white);
+    text-shadow: 0 1px 0 rgb(0 0 0 / 0.35), 0 0 14px rgb(255 200 120 / 0.2);
+}
+
+/* Carved teak frame around content. */
+.pg-carved {
+    background:
+        var(--pg-grain),
+        linear-gradient(180deg, color-mix(in oklab, var(--pg-teak) 85%, white), var(--pg-teak) 40%, var(--pg-teak-dark));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.12), inset 0 0 0 3px rgb(0 0 0 / 0.25), 0 1px 0 rgb(0 0 0 / 0.2);
+}
+
+.pg-panel {
+    background: #fffaf1;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-pg-gold) 55%, transparent), inset 0 0 0 5px #fffaf1, inset 0 0 0 6px color-mix(in oklab, var(--color-pg-gold) 35%, transparent), inset 0 3px 10px rgb(0 0 0 / 0.15);
+}
+
+/* --------------------------------------------------------------- Cover */
+
+.pg-cover-section {
+    overflow: hidden;
+    contain: strict;
+}
+
+.pg-stage {
+    width: min(90vw, 24rem, 52svh);
+    transform-origin: 50% 58%;
+    transition: scale 1.4s cubic-bezier(0.5, 0, 0.3, 1) 1.35s;
+}
+
+.pg-crest-fill {
+    fill: var(--pg-teak);
+    stroke: var(--pg-teak-dark);
+    stroke-width: 1.5;
+}
+
+.pg-frame {
+    padding: 4.5% 4.5% 5.5%;
+    border-radius: 4px;
+    background:
+        var(--pg-grain),
+        linear-gradient(90deg, var(--pg-teak-dark), var(--pg-teak) 8%, color-mix(in oklab, var(--pg-teak) 80%, white) 50%, var(--pg-teak) 92%, var(--pg-teak-dark));
+    box-shadow:
+        inset 0 0 0 2px rgb(0 0 0 / 0.3),
+        inset 0 0 0 4px color-mix(in oklab, var(--color-pg-gold) 50%, transparent),
+        0 40px 60px -30px rgb(0 0 0 / 0.8);
+}
+
+.pg-janur {
+    filter: drop-shadow(0 3px 2px rgb(0 0 0 / 0.35));
+    transition: opacity 0.5s ease;
+}
+
+.pg-opening {
+    position: relative;
+    aspect-ratio: 0.72;
+    perspective: 1100px;
+    transform-style: preserve-3d;
+    box-shadow: inset 0 0 0 2px rgb(0 0 0 / 0.5);
+}
+
+.pg-inside {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    padding: 0 8%;
+    background:
+        radial-gradient(60% 45% at 50% 50%, rgb(255 214 140 / 0.55), transparent 75%),
+        linear-gradient(180deg, color-mix(in oklab, var(--color-pg-deep) 70%, black), color-mix(in oklab, var(--color-pg-rose) 55%, var(--color-pg-deep)));
+}
+
+.pg-inside > :not(.pg-rays) {
+    opacity: 0.25;
+    transition: opacity 1s ease 0.7s;
+}
+
+.pg-rays {
+    position: absolute;
+    inset: -30%;
+    background: repeating-conic-gradient(from 0deg, rgb(255 220 150 / 0.16) 0 6deg, transparent 6deg 18deg);
+    mask: radial-gradient(closest-side, black 20%, transparent);
+    opacity: 0;
+    transition: opacity 1s ease 0.5s;
+    animation: pg-spin 40s linear infinite;
+}
+
+/* Leaves: each half is an outer leaf hinged on the frame carrying an
+   inner leaf hinged on its far edge, so a pair folds back like a bi-fold door. */
+.pg-leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 25%;
+    transform-style: preserve-3d;
+}
+
+.pg-outer.pg-sl {
+    left: 0;
+    transform-origin: 0 50%;
+    transition: transform 1.5s var(--pg-swing) 0.15s;
+}
+
+.pg-outer.pg-sr {
+    right: 0;
+    transform-origin: 100% 50%;
+    transition: transform 1.5s var(--pg-swing) 0.25s;
+}
+
+.pg-inner {
+    width: 100%;
+}
+
+.pg-sl .pg-inner {
+    left: 100%;
+    transform-origin: 0 50%;
+    transition: transform 1.5s var(--pg-swing) 0.15s;
+}
+
+.pg-sr .pg-inner {
+    right: 100%;
+    transform-origin: 100% 50%;
+    transition: transform 1.5s var(--pg-swing) 0.25s;
+}
+
+.pg-face {
+    position: absolute;
+    inset: 0;
+    background:
+        var(--pg-grain),
+        linear-gradient(90deg, rgb(0 0 0 / 0.18), transparent 12%, transparent 88%, rgb(0 0 0 / 0.18)),
+        var(--pg-teak);
+    box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.45), inset 1px 0 0 rgb(255 255 255 / 0.12);
+}
+
+/* Recessed carved panel. */
+.pg-sunk {
+    border-radius: 2px;
+    background: color-mix(in oklab, var(--pg-teak) 80%, black);
+    box-shadow: inset 2px 2px 4px rgb(0 0 0 / 0.55), inset -1px -1px 1px rgb(255 255 255 / 0.18), 0 0 0 1px color-mix(in oklab, var(--color-pg-gold) 30%, transparent);
+}
+
+/* Pierced kawung lattice letting light through. */
+.pg-lattice {
+    background:
+        radial-gradient(ellipse 3px 6px at 50% 0, rgb(255 205 130 / 0.75) 95%, transparent) 0 0 / 14px 14px,
+        radial-gradient(ellipse 3px 6px at 50% 100%, rgb(255 205 130 / 0.75) 95%, transparent) 0 0 / 14px 14px,
+        radial-gradient(ellipse 6px 3px at 0 50%, rgb(255 205 130 / 0.75) 95%, transparent) 0 0 / 14px 14px,
+        radial-gradient(ellipse 6px 3px at 100% 50%, rgb(255 205 130 / 0.75) 95%, transparent) 0 0 / 14px 14px,
+        color-mix(in oklab, var(--pg-teak) 70%, black);
+}
+
+.pg-petal {
+    position: absolute;
+    top: -4%;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    border-radius: 60% 0 60% 0;
+    background: #fffaf0;
+    box-shadow: 0 0 4px rgb(255 255 255 / 0.5);
+    opacity: 0.85;
+    animation: pg-fall linear infinite;
+    pointer-events: none;
+}
+
+/* --------------------------------------------------------- Opening */
+
+.pg-cover-section.is-open .pg-chrome,
+.pg-cover-section.is-open .pg-janur {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.pg-cover-section.is-open .pg-outer.pg-sl { transform: rotateY(-84deg); }
+.pg-cover-section.is-open .pg-outer.pg-sr { transform: rotateY(84deg); }
+.pg-cover-section.is-open .pg-sl .pg-inner { transform: rotateY(168deg); }
+.pg-cover-section.is-open .pg-sr .pg-inner { transform: rotateY(-168deg); }
+
+.pg-cover-section.is-open .pg-inside > :not(.pg-rays) { opacity: 1; }
+.pg-cover-section.is-open .pg-rays { opacity: 1; }
+
+/* Walk through the doorway. */
+.pg-cover-section.is-open .pg-stage { scale: 3.2; }
+
+/* The whole cover fades so the hero shows through, not the wall. */
+.pg-cover-section.is-open {
+    opacity: 0;
+    transition: opacity 0.7s ease 2.45s;
+}
+
+@keyframes pg-spin {
+    to { rotate: 360deg; }
+}
+
+@keyframes pg-fall {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    50% { transform: translate(24px, 55svh) rotate(200deg); }
+    100% { transform: translate(-10px, 110svh) rotate(400deg); }
+}
+
+/* ------------------------------------------------------------- Page */
+
+.pg-hero-in {
+    opacity: 0;
+    translate: 0 16px;
+}
+
+.pg-open .pg-hero-in {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 1s ease, translate 1.2s var(--pg-ease);
+    transition-delay: calc(2.75s + var(--i, 0) * 120ms);
+}
+
+/* Scroll reveal: two doors parting from the middle. */
+.pg-r {
+    opacity: 0;
+    clip-path: inset(0 50% 0 50%);
+}
+
+.pg-in {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transition: opacity 0.6s ease, clip-path 1.2s var(--pg-swing);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pg-stage,
+    .pg-leaf,
+    .pg-cover-section,
+    .pg-in,
+    .pg-inside > *,
+    .pg-open .pg-hero-in {
+        transition: none !important;
+    }
+
+    .pg-petal,
+    .pg-rays {
+        animation: none;
+    }
+
+    .pg-r,
+    .pg-hero-in {
+        opacity: 1;
+        clip-path: none;
+        translate: none;
+    }
+}

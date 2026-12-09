@@ -20,6 +20,14 @@ class ThemeRegistry
         'rose-garden' => ['bg' => '#fdf7f5', 'accent' => '#c77f86', 'ink' => '#4a3438', 'primary' => '#8a4a52'],
         'classic-gold' => ['bg' => '#faf7f0', 'accent' => '#a8823f', 'ink' => '#2a251e', 'primary' => '#1f1b16'],
         'sage-minimalist' => ['bg' => '#f7f8f4', 'accent' => '#7f9a7a', 'ink' => '#2f3a33', 'primary' => '#44564a'],
+        'gapura-senja' => ['bg' => '#f7f1ea', 'accent' => '#b4673f', 'ink' => '#2a201c', 'primary' => '#2b1a17'],
+        'amplop-lilin' => ['bg' => '#f6f0e6', 'accent' => '#8c2f39', 'ink' => '#2f2620', 'primary' => '#3b2a22'],
+        'tirai-beludru' => ['bg' => '#f8f3ea', 'accent' => '#8e1b2c', 'ink' => '#2b1d1a', 'primary' => '#3d0a16'],
+        'lipat-tiga' => ['bg' => '#f6f4ef', 'accent' => '#5f7356', 'ink' => '#2c312a', 'primary' => '#33402f'],
+        'buku-kenangan' => ['bg' => '#f5efe4', 'accent' => '#8a5a3b', 'ink' => '#33281f', 'primary' => '#3f2a1d'],
+        'pintu-gebyok' => ['bg' => '#f6efe3', 'accent' => '#87532a', 'ink' => '#2e2418', 'primary' => '#3a2414'],
+        'kartu-popup' => ['bg' => '#fbf6ef', 'accent' => '#c76a50', 'ink' => '#2f342f', 'primary' => '#3d4a3a'],
+        'kotak-kado' => ['bg' => '#fbf4f2', 'accent' => '#c2566c', 'ink' => '#3d2a2f', 'primary' => '#5a2a36'],
     ];
 
     /** Shared tokens of engine themes, mapped to --color-t-{token}. */
@@ -227,8 +235,8 @@ class ThemeRegistry
     {
         $keys = $this->fontKeys($slug, $fontPair);
         if ($keys === null) {
-            // Legacy themes (rose-garden, classic-gold, sage-minimalist) set these in their CSS.
-            return ['inter', 'playfair-display', 'great-vibes'];
+            // Handcrafted themes set their fonts in their CSS; the default trio unless the theme lists its own.
+            return $this->definition($slug)['font_aliases'] ?? ['inter', 'playfair-display', 'great-vibes'];
         }
 
         $fonts = config('themes.fonts', []);
