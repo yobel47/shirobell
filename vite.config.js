@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
     plugins: [
         laravel({
-            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/themes/rose-garden.css', 'resources/css/themes/classic-gold.css', 'resources/css/themes/sage-minimalist.css', 'resources/css/themes/engine.css', 'resources/js/checkin.js', 'resources/js/canvas-editor.js'],
+            input: ['resources/css/app.css', 'resources/js/app.js', 'resources/css/themes/rose-garden.css', 'resources/css/themes/classic-gold.css', 'resources/css/themes/sage-minimalist.css', 'resources/css/themes/gapura-senja.css', 'resources/css/themes/amplop-lilin.css', 'resources/css/themes/tirai-beludru.css', 'resources/css/themes/lipat-tiga.css', 'resources/css/themes/buku-kenangan.css', 'resources/css/themes/engine.css', 'resources/js/checkin.js', 'resources/js/canvas-editor.js'],
             refresh: true,
             fonts: [
                 // Preloads are emitted per page: @fonts($aliases) keeps only the
@@ -42,6 +42,8 @@ export default defineConfig({
                 bunny('Pinyon Script', { weights: [400] }),
                 bunny('Alex Brush', { weights: [400] }),
                 bunny('Parisienne', { weights: [400] }),
+                bunny('Bodoni Moda', { weights: [500, 600], styles: ['normal', 'italic'], preload: [{ weight: 500, style: 'normal' }] }),
+                bunny('Jost', { weights: [300, 400, 500], preload: [{ weight: 400, style: 'normal' }] }),
             ],
         }),
         tailwindcss(),

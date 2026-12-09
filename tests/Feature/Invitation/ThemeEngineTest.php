@@ -21,10 +21,13 @@ class ThemeEngineTest extends TestCase
         'shape' => ['arch', 'circle', 'rounded', 'square'],
         'heading' => ['script', 'serif', 'caps'],
         'sections' => ['cards', 'plain', 'bordered'],
-        'ornament' => ['floral', 'leaf', 'kawung', 'parang', 'cloud', 'lotus', 'tenun', 'songket', 'deco', 'star', 'wave', 'line'],
-        'pattern' => ['none', 'kawung', 'parang', 'cloud', 'tenun', 'songket', 'star', 'deco', 'dots', 'leaf', 'wave'],
+        'ornament' => ['floral', 'leaf', 'kawung', 'parang', 'cloud', 'lotus', 'tenun', 'songket', 'deco', 'star', 'wave', 'line',
+            'dayak', 'toraja', 'celestial', 'boho', 'geometric', 'ribbon', 'lace', 'vine'],
+        'pattern' => ['none', 'kawung', 'parang', 'cloud', 'tenun', 'songket', 'star', 'deco', 'dots', 'leaf', 'wave',
+            'dayak', 'toraja', 'celestial', 'arches', 'terrazzo', 'gingham', 'lace', 'vine'],
         'illustration' => [null, 'bouquet', 'wildflowers', 'eucalyptus', 'frangipani', 'gunungan', 'candi', 'masjid', 'pantai', 'sawah',
-            'rumah-gadang', 'joglo', 'pinisi', 'lampion', 'kota', 'pegunungan', 'taman', 'melati', 'bambu'],
+            'rumah-gadang', 'joglo', 'pinisi', 'lampion', 'kota', 'pegunungan', 'taman', 'melati', 'bambu',
+            'rumah-betang', 'tongkonan', 'bulan', 'pampas'],
     ];
 
     protected function setUp(): void

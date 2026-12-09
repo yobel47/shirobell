@@ -51,6 +51,8 @@ return [
         'pinyon' => "'Pinyon Script', cursive",
         'alex-brush' => "'Alex Brush', cursive",
         'parisienne' => "'Parisienne', cursive",
+        'bodoni' => "'Bodoni Moda', Didot, Georgia, serif",
+        'jost' => "'Jost', ui-sans-serif, system-ui, sans-serif",
     ],
 
     /*
@@ -105,6 +107,57 @@ return [
                 'abu' => ['name' => 'Abu Biru', 'colors' => ['sm-cream' => '#f5f7f8', 'sm-blush' => '#e1e7ea', 'sm-rose' => '#7d93a0', 'sm-deep' => '#3e505b', 'sm-ink' => '#2c363d', 'sm-gold' => '#9fa7a0']],
             ],
             'swatch' => ['#f7f8f4', '#44564a', '#a7a37c'],
+        ],
+        'gapura-senja' => [
+            'category' => 'modern',
+            // Handcrafted fonts live in the theme CSS; these are the Vite font aliases it preloads.
+            'font_aliases' => ['inter', 'cormorant-garamond'],
+            'variants' => [
+                'senja' => ['name' => 'Senja', 'colors' => []],
+                'malam' => ['name' => 'Malam', 'colors' => ['gs-cream' => '#f3f3f6', 'gs-blush' => '#dcdfe9', 'gs-rose' => '#8a6a3c', 'gs-deep' => '#121831', 'gs-ink' => '#1b2032', 'gs-gold' => '#d4b98a']],
+                'zaitun' => ['name' => 'Zaitun', 'colors' => ['gs-cream' => '#f4f3ec', 'gs-blush' => '#dfe0cf', 'gs-rose' => '#76733a', 'gs-deep' => '#1f2a1f', 'gs-ink' => '#222a21', 'gs-gold' => '#c8b27a']],
+            ],
+            'swatch' => ['#f7f1ea', '#2b1a17', '#d1ad7c'],
+        ],
+        'amplop-lilin' => [
+            'category' => 'vintage',
+            'font_aliases' => ['inter', 'cormorant-garamond', 'pinyon-script'],
+            'variants' => [
+                'merah' => ['name' => 'Merah Lilin', 'colors' => []],
+                'sage' => ['name' => 'Sage', 'colors' => ['al-cream' => '#f3f3ec', 'al-blush' => '#e1e4d6', 'al-rose' => '#4f6b4a', 'al-deep' => '#2c3a2c', 'al-ink' => '#263026', 'al-gold' => '#a89a6a']],
+                'biru' => ['name' => 'Biru Kabut', 'colors' => ['al-cream' => '#f2f3f5', 'al-blush' => '#dde3ea', 'al-rose' => '#3e5a7a', 'al-deep' => '#24334a', 'al-ink' => '#222b38', 'al-gold' => '#a8946a']],
+            ],
+            'swatch' => ['#f6f0e6', '#3b2a22', '#8c2f39'],
+        ],
+        'tirai-beludru' => [
+            'category' => 'luxury',
+            'font_aliases' => ['inter', 'cormorant-garamond', 'cinzel'],
+            'variants' => [
+                'merah' => ['name' => 'Merah Beludru', 'colors' => []],
+                'zamrud' => ['name' => 'Zamrud', 'colors' => ['tb-cream' => '#f3f5f0', 'tb-blush' => '#dde6dc', 'tb-rose' => '#1f6a4f', 'tb-deep' => '#0d2e22', 'tb-ink' => '#1d2a24', 'tb-gold' => '#c9a35a']],
+                'ungu' => ['name' => 'Ungu Anggur', 'colors' => ['tb-cream' => '#f6f3f7', 'tb-blush' => '#e6dcea', 'tb-rose' => '#6b2f78', 'tb-deep' => '#2a0f33', 'tb-ink' => '#2a2030', 'tb-gold' => '#caa660']],
+            ],
+            'swatch' => ['#f8f3ea', '#3d0a16', '#c9a35a'],
+        ],
+        'lipat-tiga' => [
+            'category' => 'minimalis',
+            'font_aliases' => ['josefin-sans', 'cormorant-garamond', 'parisienne'],
+            'variants' => [
+                'sage' => ['name' => 'Sage', 'colors' => []],
+                'blush' => ['name' => 'Blush', 'colors' => ['lt-cream' => '#faf4f2', 'lt-blush' => '#f0dfdb', 'lt-rose' => '#a0605b', 'lt-deep' => '#5a3330', 'lt-ink' => '#3d2b29', 'lt-gold' => '#c9a27e']],
+                'biru' => ['name' => 'Biru Muda', 'colors' => ['lt-cream' => '#f3f5f8', 'lt-blush' => '#dfe6ee', 'lt-rose' => '#557089', 'lt-deep' => '#2a3b4d', 'lt-ink' => '#26303b', 'lt-gold' => '#b9a57f']],
+            ],
+            'swatch' => ['#f6f4ef', '#33402f', '#c3a77a'],
+        ],
+        'buku-kenangan' => [
+            'category' => 'rustic',
+            'font_aliases' => ['montserrat', 'lora', 'alex-brush'],
+            'variants' => [
+                'coklat' => ['name' => 'Coklat Kulit', 'colors' => []],
+                'hutan' => ['name' => 'Hijau Hutan', 'colors' => ['bk-cream' => '#f2f1e8', 'bk-blush' => '#dfe0cc', 'bk-rose' => '#56663a', 'bk-deep' => '#26331f', 'bk-ink' => '#262c20', 'bk-gold' => '#b59a5a']],
+                'navy' => ['name' => 'Navy', 'colors' => ['bk-cream' => '#f3f2ee', 'bk-blush' => '#dfdfd8', 'bk-rose' => '#4f6080', 'bk-deep' => '#1f2a40', 'bk-ink' => '#222836', 'bk-gold' => '#b8975a']],
+            ],
+            'swatch' => ['#f5efe4', '#3f2a1d', '#b98d4f'],
         ],
 
         // Engine themes: Adat & Tradisional.
@@ -738,6 +791,159 @@ return [
                 'sepia' => ['name' => 'Sepia', 'colors' => ['bg' => '#efe5d3', 'surface' => '#f9f6f0', 'soft' => '#d6cbb9', 'primary' => '#3c2a1c', 'accent' => '#b4874a', 'ink' => '#28211c', 'on' => '#ffffff']],
                 'hitam' => ['name' => 'Hitam Putih', 'colors' => ['bg' => '#151515', 'surface' => '#232323', 'soft' => '#2f2f2f', 'primary' => '#eeeeee', 'accent' => '#9a9a9a', 'ink' => '#eae7e0', 'on' => '#151515']],
                 'hijau' => ['name' => 'Hijau Tua', 'colors' => ['bg' => '#e9ede4', 'surface' => '#f7f9f6', 'soft' => '#cdd4ca', 'primary' => '#24382b', 'accent' => '#b48d4c', 'ink' => '#1f2722', 'on' => '#ffffff']],
+            ],
+        ],
+
+        // Engine themes, third collection: new ornament families (dayak, toraja,
+        // celestial, boho, geometric, ribbon, lace, vine), patterns and scenes.
+        'dayak-enggang' => [
+            'name' => 'Dayak Enggang', 'category' => 'adat', 'sort' => 17,
+            'description' => 'Ukiran aso dan rumah betang khas Kalimantan, tegas dan penuh warna manik.',
+            'engine' => ['hero' => 'frame', 'shape' => 'arch', 'heading' => 'caps', 'sections' => 'bordered', 'ornament' => 'dayak', 'pattern' => 'dayak', 'fonts' => ['cinzel', 'pinyon', 'lora'], 'illustration' => 'rumah-betang'],
+            'variants' => [
+                'krem' => ['name' => 'Krem Manik', 'colors' => ['bg' => '#f6efe3', 'surface' => '#fffaf2', 'soft' => '#e8d9bf', 'primary' => '#7a2e1f', 'accent' => '#c98a2b', 'ink' => '#3a241a', 'on' => '#fffaf2']],
+                'hitam' => ['name' => 'Hitam Merah', 'colors' => ['bg' => '#1a1512', 'surface' => '#241d18', 'soft' => '#33281f', 'primary' => '#e2b866', 'accent' => '#d0643c', 'ink' => '#f2e8d8', 'on' => '#1a1512']],
+                'rimba' => ['name' => 'Hijau Rimba', 'colors' => ['bg' => '#eef0e6', 'surface' => '#f9faf5', 'soft' => '#d6dcc6', 'primary' => '#2f4a2a', 'accent' => '#c8862f', 'ink' => '#22301f', 'on' => '#ffffff']],
+            ],
+        ],
+        'toraja-tongkonan' => [
+            'name' => 'Toraja Tongkonan', 'category' => 'adat', 'sort' => 18,
+            'description' => 'Atap tongkonan dan motif matahari pa\'barre allo dalam merah, hitam, dan kuning.',
+            'engine' => ['hero' => 'editorial', 'shape' => 'square', 'heading' => 'caps', 'sections' => 'bordered', 'ornament' => 'toraja', 'pattern' => 'toraja', 'fonts' => ['marcellus', 'great-vibes', 'montserrat'], 'illustration' => 'tongkonan'],
+            'variants' => [
+                'merah' => ['name' => 'Merah Tanah', 'colors' => ['bg' => '#f5ece2', 'surface' => '#fcf8f3', 'soft' => '#e6d3c1', 'primary' => '#8a2a1b', 'accent' => '#c99a2e', 'ink' => '#2e1d16', 'on' => '#ffffff']],
+                'hitam' => ['name' => 'Hitam Kuning', 'colors' => ['bg' => '#171412', 'surface' => '#221e1b', 'soft' => '#302a25', 'primary' => '#e8c15a', 'accent' => '#c8553d', 'ink' => '#efe6d8', 'on' => '#171412']],
+                'kayu' => ['name' => 'Kayu', 'colors' => ['bg' => '#f3eee6', 'surface' => '#fbf9f5', 'soft' => '#ddd2c2', 'primary' => '#4e3322', 'accent' => '#a8762e', 'ink' => '#2c211a', 'on' => '#ffffff']],
+            ],
+        ],
+        'celestial-night' => [
+            'name' => 'Celestial Night', 'category' => 'modern', 'sort' => 136,
+            'description' => 'Bulan sabit, rasi bintang, dan huruf Bodoni di langit malam.',
+            'engine' => ['hero' => 'photo', 'shape' => 'circle', 'heading' => 'serif', 'sections' => 'plain', 'ornament' => 'celestial', 'pattern' => 'celestial', 'fonts' => ['bodoni', 'pinyon', 'jost'], 'illustration' => 'bulan'],
+            'variants' => [
+                'malam' => ['name' => 'Biru Malam', 'colors' => ['bg' => '#0f1626', 'surface' => '#172036', 'soft' => '#222d47', 'primary' => '#e9d8a6', 'accent' => '#c8a95c', 'ink' => '#e8e6ef', 'on' => '#0f1626']],
+                'ungu' => ['name' => 'Ungu Senja', 'colors' => ['bg' => '#1c1428', 'surface' => '#261c36', 'soft' => '#352848', 'primary' => '#f0d9b5', 'accent' => '#d3a46f', 'ink' => '#ece4f2', 'on' => '#1c1428']],
+                'fajar' => ['name' => 'Fajar', 'colors' => ['bg' => '#f4f1ec', 'surface' => '#fbfaf8', 'soft' => '#dfe0e6', 'primary' => '#24304d', 'accent' => '#b6914e', 'ink' => '#1f2433', 'on' => '#ffffff']],
+            ],
+        ],
+        'starlit-velvet' => [
+            'name' => 'Starlit Velvet', 'category' => 'luxury', 'sort' => 137,
+            'description' => 'Beludru gelap bertabur bintang emas untuk resepsi malam yang megah.',
+            'engine' => ['hero' => 'frame', 'shape' => 'circle', 'heading' => 'caps', 'sections' => 'bordered', 'ornament' => 'celestial', 'pattern' => 'celestial', 'fonts' => ['cinzel', 'great-vibes', 'cormorant'], 'illustration' => null],
+            'variants' => [
+                'anggur' => ['name' => 'Anggur', 'colors' => ['bg' => '#2a0f18', 'surface' => '#361622', 'soft' => '#46202e', 'primary' => '#e6c27a', 'accent' => '#d4a656', 'ink' => '#f3e6e0', 'on' => '#2a0f18']],
+                'zamrud' => ['name' => 'Zamrud', 'colors' => ['bg' => '#0e2420', 'surface' => '#14302a', 'soft' => '#1d3e37', 'primary' => '#e3c47e', 'accent' => '#c9a75e', 'ink' => '#e8efe9', 'on' => '#0e2420']],
+                'safir' => ['name' => 'Safir', 'colors' => ['bg' => '#101a33', 'surface' => '#172342', 'soft' => '#202f55', 'primary' => '#dfe3ea', 'accent' => '#b9c3d6', 'ink' => '#e6e9f0', 'on' => '#101a33']],
+            ],
+        ],
+        'nur-purnama' => [
+            'name' => 'Nur Purnama', 'category' => 'islami', 'sort' => 61,
+            'description' => 'Cahaya bulan purnama di atas kubah, teduh dan khidmat.',
+            'engine' => ['hero' => 'arch', 'shape' => 'arch', 'heading' => 'serif', 'sections' => 'cards', 'ornament' => 'celestial', 'pattern' => 'celestial', 'fonts' => ['marcellus', 'parisienne', 'lora'], 'illustration' => 'masjid'],
+            'variants' => [
+                'teal' => ['name' => 'Teal Malam', 'colors' => ['bg' => '#0f2a2c', 'surface' => '#15363a', 'soft' => '#1f4549', 'primary' => '#ead7a4', 'accent' => '#c9a962', 'ink' => '#e9f0ee', 'on' => '#0f2a2c']],
+                'gading' => ['name' => 'Gading', 'colors' => ['bg' => '#f7f3ea', 'surface' => '#fdfbf7', 'soft' => '#e7dfcd', 'primary' => '#1f4d4a', 'accent' => '#b8924a', 'ink' => '#22302e', 'on' => '#ffffff']],
+                'lembayung' => ['name' => 'Lembayung', 'colors' => ['bg' => '#f4eef1', 'surface' => '#fcf9fa', 'soft' => '#e3d6dd', 'primary' => '#4d2f4a', 'accent' => '#b48a5a', 'ink' => '#2f2330', 'on' => '#ffffff']],
+            ],
+        ],
+        'boho-pampas' => [
+            'name' => 'Boho Pampas', 'category' => 'rustic', 'sort' => 138,
+            'description' => 'Rumput pampas, lengkung pelangi, dan warna tanah yang hangat.',
+            'engine' => ['hero' => 'arch', 'shape' => 'arch', 'heading' => 'script', 'sections' => 'cards', 'ornament' => 'boho', 'pattern' => 'arches', 'fonts' => ['cormorant', 'alex-brush', 'jost'], 'illustration' => 'pampas'],
+            'variants' => [
+                'terakota' => ['name' => 'Terakota', 'colors' => ['bg' => '#f6eee6', 'surface' => '#fcf8f4', 'soft' => '#ead8c8', 'primary' => '#8d4a2f', 'accent' => '#c99a6b', 'ink' => '#3e2a20', 'on' => '#ffffff']],
+                'pasir' => ['name' => 'Pasir', 'colors' => ['bg' => '#f5f0e8', 'surface' => '#fcfaf6', 'soft' => '#e6dccd', 'primary' => '#6b5338', 'accent' => '#c0a07a', 'ink' => '#3a3026', 'on' => '#ffffff']],
+                'zaitun' => ['name' => 'Zaitun', 'colors' => ['bg' => '#f1f0e6', 'surface' => '#fafaf4', 'soft' => '#dcdcc8', 'primary' => '#535a33', 'accent' => '#c08c5a', 'ink' => '#2f3222', 'on' => '#ffffff']],
+            ],
+        ],
+        'sunset-boho' => [
+            'name' => 'Sunset Boho', 'category' => 'pastel', 'sort' => 139,
+            'description' => 'Pelangi lembut warna senja dengan tipografi bersih.',
+            'engine' => ['hero' => 'editorial', 'shape' => 'rounded', 'heading' => 'serif', 'sections' => 'plain', 'ornament' => 'boho', 'pattern' => 'arches', 'fonts' => ['dm-serif', 'parisienne', 'jost'], 'illustration' => null],
+            'variants' => [
+                'persik' => ['name' => 'Persik', 'colors' => ['bg' => '#fcf1ea', 'surface' => '#fffaf7', 'soft' => '#f5dccd', 'primary' => '#a14f35', 'accent' => '#e3a27e', 'ink' => '#4a2c22', 'on' => '#ffffff']],
+                'mauve' => ['name' => 'Mauve', 'colors' => ['bg' => '#f7eff0', 'surface' => '#fdf9f9', 'soft' => '#eddcde', 'primary' => '#80485a', 'accent' => '#d3a0a6', 'ink' => '#3f2a31', 'on' => '#ffffff']],
+                'mustard' => ['name' => 'Mustard', 'colors' => ['bg' => '#fbf5e6', 'surface' => '#fefcf6', 'soft' => '#efe2bf', 'primary' => '#7d5a14', 'accent' => '#d9ab45', 'ink' => '#3f3118', 'on' => '#ffffff']],
+            ],
+        ],
+        'terrazzo-modern' => [
+            'name' => 'Terrazzo Modern', 'category' => 'modern', 'sort' => 140,
+            'description' => 'Serpihan terrazzo dan bentuk geometris, segar dan kekinian.',
+            'engine' => ['hero' => 'editorial', 'shape' => 'square', 'heading' => 'serif', 'sections' => 'plain', 'ornament' => 'geometric', 'pattern' => 'terrazzo', 'fonts' => ['bodoni', 'alex-brush', 'jost'], 'illustration' => null],
+            'variants' => [
+                'salem' => ['name' => 'Salem', 'colors' => ['bg' => '#f7f3ef', 'surface' => '#fdfbf9', 'soft' => '#ecdfd6', 'primary' => '#2b2b2b', 'accent' => '#d98a6c', 'ink' => '#262322', 'on' => '#ffffff']],
+                'hijau' => ['name' => 'Hijau Botol', 'colors' => ['bg' => '#f3f4f0', 'surface' => '#fbfbf9', 'soft' => '#dde2da', 'primary' => '#1f4a3c', 'accent' => '#d4a24c', 'ink' => '#1e2a25', 'on' => '#ffffff']],
+                'kobalt' => ['name' => 'Kobalt', 'colors' => ['bg' => '#f4f4f6', 'surface' => '#fbfbfc', 'soft' => '#dde0ea', 'primary' => '#23389a', 'accent' => '#e08a5e', 'ink' => '#1d2133', 'on' => '#ffffff']],
+            ],
+        ],
+        'mid-century' => [
+            'name' => 'Mid Century', 'category' => 'vintage', 'sort' => 141,
+            'description' => 'Gaya retro 60-an: bentuk geometris, mustard, dan hijau zaitun.',
+            'engine' => ['hero' => 'frame', 'shape' => 'rounded', 'heading' => 'caps', 'sections' => 'cards', 'ornament' => 'geometric', 'pattern' => 'dots', 'fonts' => ['dm-serif', 'great-vibes', 'jost'], 'illustration' => null],
+            'variants' => [
+                'mustard' => ['name' => 'Mustard', 'colors' => ['bg' => '#f5eedd', 'surface' => '#fbf8ef', 'soft' => '#e8dbb8', 'primary' => '#3d4a2a', 'accent' => '#d19a2a', 'ink' => '#2b2a1e', 'on' => '#ffffff']],
+                'teal' => ['name' => 'Teal Retro', 'colors' => ['bg' => '#eef2ef', 'surface' => '#f9fbfa', 'soft' => '#d3ddd8', 'primary' => '#1f5b5c', 'accent' => '#e07b45', 'ink' => '#1f2b2b', 'on' => '#ffffff']],
+                'cokelat' => ['name' => 'Cokelat Kopi', 'colors' => ['bg' => '#f3ebe2', 'surface' => '#fbf7f3', 'soft' => '#e3d4c4', 'primary' => '#5a3522', 'accent' => '#c88b3a', 'ink' => '#33241b', 'on' => '#ffffff']],
+            ],
+        ],
+        'coquette-ribbon' => [
+            'name' => 'Coquette Ribbon', 'category' => 'pastel', 'sort' => 142,
+            'description' => 'Pita satin dan buket mungil, manis dan feminin.',
+            'engine' => ['hero' => 'arch', 'shape' => 'arch', 'heading' => 'script', 'sections' => 'cards', 'ornament' => 'ribbon', 'pattern' => 'none', 'fonts' => ['playfair', 'pinyon', 'jost'], 'illustration' => 'bouquet'],
+            'variants' => [
+                'pink' => ['name' => 'Pink Pita', 'colors' => ['bg' => '#fdf2f4', 'surface' => '#fffafb', 'soft' => '#f7dbe1', 'primary' => '#a2405a', 'accent' => '#e7a3b3', 'ink' => '#4a2731', 'on' => '#ffffff']],
+                'biru' => ['name' => 'Biru Bayi', 'colors' => ['bg' => '#f1f5fb', 'surface' => '#fafcfe', 'soft' => '#d9e4f3', 'primary' => '#3c5a8a', 'accent' => '#9fb8dc', 'ink' => '#253246', 'on' => '#ffffff']],
+                'krem' => ['name' => 'Krem Mentega', 'colors' => ['bg' => '#fcf7ec', 'surface' => '#fffdf8', 'soft' => '#f1e6cc', 'primary' => '#8a5a3c', 'accent' => '#d9b47a', 'ink' => '#43311f', 'on' => '#ffffff']],
+            ],
+        ],
+        'gingham-picnic' => [
+            'name' => 'Gingham Picnic', 'category' => 'rustic', 'sort' => 143,
+            'description' => 'Kain kotak-kotak, pita, dan bunga liar untuk pesta kebun santai.',
+            'engine' => ['hero' => 'photo', 'shape' => 'rounded', 'heading' => 'serif', 'sections' => 'cards', 'ornament' => 'ribbon', 'pattern' => 'gingham', 'fonts' => ['lora', 'great-vibes', 'josefin'], 'illustration' => 'wildflowers'],
+            'variants' => [
+                'merah' => ['name' => 'Merah Ceri', 'colors' => ['bg' => '#fbf4f0', 'surface' => '#fffbf9', 'soft' => '#f1dcd5', 'primary' => '#a3302c', 'accent' => '#e08a7d', 'ink' => '#43221f', 'on' => '#ffffff']],
+                'sage' => ['name' => 'Sage', 'colors' => ['bg' => '#f3f5ef', 'surface' => '#fbfcf9', 'soft' => '#dde4d5', 'primary' => '#4a6440', 'accent' => '#a9bd94', 'ink' => '#2a3527', 'on' => '#ffffff']],
+                'biru' => ['name' => 'Biru Laut', 'colors' => ['bg' => '#f1f4f8', 'surface' => '#fafbfd', 'soft' => '#d9e1ec', 'primary' => '#2e4f7a', 'accent' => '#8ea8cc', 'ink' => '#212d3d', 'on' => '#ffffff']],
+            ],
+        ],
+        'brokat-kebaya' => [
+            'name' => 'Brokat Kebaya', 'category' => 'vintage', 'sort' => 144,
+            'description' => 'Renda brokat kebaya dan untaian melati, anggun ala pengantin Nusantara.',
+            'engine' => ['hero' => 'frame', 'shape' => 'arch', 'heading' => 'script', 'sections' => 'bordered', 'ornament' => 'lace', 'pattern' => 'lace', 'fonts' => ['cormorant', 'pinyon', 'lora'], 'illustration' => 'melati'],
+            'variants' => [
+                'putih' => ['name' => 'Putih Gading', 'colors' => ['bg' => '#faf7f1', 'surface' => '#fffdf9', 'soft' => '#ece5d7', 'primary' => '#6b5233', 'accent' => '#b89a6a', 'ink' => '#3a3024', 'on' => '#ffffff']],
+                'marun' => ['name' => 'Marun', 'colors' => ['bg' => '#f6eeee', 'surface' => '#fcf8f8', 'soft' => '#e8d5d6', 'primary' => '#6e1f2c', 'accent' => '#c29a6c', 'ink' => '#3a1f24', 'on' => '#ffffff']],
+                'hijau' => ['name' => 'Hijau Botol', 'colors' => ['bg' => '#f0f3ef', 'surface' => '#f9fbf9', 'soft' => '#d7dfd6', 'primary' => '#24483a', 'accent' => '#bc9a5c', 'ink' => '#1f2c26', 'on' => '#ffffff']],
+            ],
+        ],
+        'ivory-lace' => [
+            'name' => 'Ivory Lace', 'category' => 'luxury', 'sort' => 145,
+            'description' => 'Renda halus dan huruf Bodoni yang anggun, mewah tapi tenang.',
+            'engine' => ['hero' => 'arch', 'shape' => 'circle', 'heading' => 'caps', 'sections' => 'bordered', 'ornament' => 'lace', 'pattern' => 'lace', 'fonts' => ['bodoni', 'parisienne', 'cormorant'], 'illustration' => null],
+            'variants' => [
+                'gading' => ['name' => 'Gading', 'colors' => ['bg' => '#f8f5ef', 'surface' => '#fdfcf9', 'soft' => '#e9e3d8', 'primary' => '#3b3329', 'accent' => '#b59f7b', 'ink' => '#2c2721', 'on' => '#ffffff']],
+                'champagne' => ['name' => 'Champagne', 'colors' => ['bg' => '#f6efe6', 'surface' => '#fcf9f5', 'soft' => '#e8dccb', 'primary' => '#6a4e2e', 'accent' => '#c3a170', 'ink' => '#3a2e22', 'on' => '#ffffff']],
+                'arang' => ['name' => 'Arang', 'colors' => ['bg' => '#1b1a19', 'surface' => '#262422', 'soft' => '#33302d', 'primary' => '#efe6d6', 'accent' => '#c2ab84', 'ink' => '#ece6dc', 'on' => '#1b1a19']],
+            ],
+        ],
+        'art-nouveau' => [
+            'name' => 'Art Nouveau', 'category' => 'vintage', 'sort' => 146,
+            'description' => 'Sulur melengkung dan bingkai lengkung khas awal abad ke-20.',
+            'engine' => ['hero' => 'frame', 'shape' => 'arch', 'heading' => 'serif', 'sections' => 'bordered', 'ornament' => 'vine', 'pattern' => 'vine', 'fonts' => ['marcellus', 'alex-brush', 'lora'], 'illustration' => null],
+            'variants' => [
+                'zaitun' => ['name' => 'Zaitun Emas', 'colors' => ['bg' => '#f2efe2', 'surface' => '#faf8f0', 'soft' => '#e0dbc4', 'primary' => '#3f4a2c', 'accent' => '#b38f4a', 'ink' => '#2b2e20', 'on' => '#ffffff']],
+                'plum' => ['name' => 'Plum', 'colors' => ['bg' => '#f4eef0', 'surface' => '#fbf8f9', 'soft' => '#e3d5da', 'primary' => '#4f2a40', 'accent' => '#b08e5c', 'ink' => '#2f2129', 'on' => '#ffffff']],
+                'tembaga' => ['name' => 'Tembaga', 'colors' => ['bg' => '#1d1a16', 'surface' => '#28231e', 'soft' => '#352e27', 'primary' => '#dca772', 'accent' => '#b8875a', 'ink' => '#efe5d8', 'on' => '#1d1a16']],
+            ],
+        ],
+        'ivy-cottage' => [
+            'name' => 'Ivy Cottage', 'category' => 'floral', 'sort' => 147,
+            'description' => 'Sulur ivy merambat di gapura taman, segar dan romantis.',
+            'engine' => ['hero' => 'arch', 'shape' => 'rounded', 'heading' => 'script', 'sections' => 'cards', 'ornament' => 'vine', 'pattern' => 'vine', 'fonts' => ['playfair', 'great-vibes', 'josefin'], 'illustration' => 'taman'],
+            'variants' => [
+                'ivy' => ['name' => 'Hijau Ivy', 'colors' => ['bg' => '#f2f5ef', 'surface' => '#fafcf8', 'soft' => '#d9e2d2', 'primary' => '#345c3a', 'accent' => '#9bb58a', 'ink' => '#233024', 'on' => '#ffffff']],
+                'mawar' => ['name' => 'Mawar Liar', 'colors' => ['bg' => '#f8f1f0', 'surface' => '#fdf9f9', 'soft' => '#ecdcda', 'primary' => '#7c3f47', 'accent' => '#9bb08a', 'ink' => '#3b2629', 'on' => '#ffffff']],
+                'lavender' => ['name' => 'Lavender', 'colors' => ['bg' => '#f4f2f8', 'surface' => '#fbfafd', 'soft' => '#e0dcec', 'primary' => '#4f4675', 'accent' => '#a3b28f', 'ink' => '#2b283b', 'on' => '#ffffff']],
             ],
         ],
     ],

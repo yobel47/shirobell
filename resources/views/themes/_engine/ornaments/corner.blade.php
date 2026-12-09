@@ -162,6 +162,113 @@
         <path d="M76 16 C82 12 88 12 94 16 M16 76 C12 82 12 88 16 94" stroke-width="0.7"/>
         <circle class="fill-t-primary/50" stroke="none" cx="62" cy="40" r="2"/><circle class="fill-t-primary/50" stroke="none" cx="40" cy="62" r="2"/>
         @break
+    @case('dayak')
+        <path d="M2 2 H118 M2 2 V118" stroke-width="1.6"/>
+        <path class="fill-t-accent/25" d="M6 6 L40 14 L30 30 L14 40 Z"/>
+        <path d="M30 30 C44 44 58 40 60 28 C62 18 52 14 46 20 C42 25 46 31 51 28"/>
+        <path d="M30 30 C44 44 40 58 28 60 C18 62 14 52 20 46 C25 42 31 46 28 51"/>
+        <path d="M40 14 C58 10 76 16 84 8 C88 4 96 6 94 12 C92 16 87 15 88 12"/>
+        <path d="M14 40 C10 58 16 76 8 84 C4 88 6 96 12 94 C16 92 15 87 12 88"/>
+        <path class="fill-t-primary/60" stroke="none" d="M22 22 l4 -4 l4 4 l-4 4z"/>
+        @foreach ([104, 112] as $x)
+            <path class="fill-t-accent/50" stroke="none" d="M{{ $x }} 8 l3 3 l-3 3 l-3 -3z"/>
+            <path class="fill-t-accent/50" stroke="none" d="M8 {{ $x }} l3 3 l-3 3 l-3 -3z"/>
+        @endforeach
+        @break
+    @case('toraja')
+        <path d="M2 2 H118 M2 2 V118" stroke-width="1.6"/>
+        <path d="M8 8 H118 M8 8 V118" stroke-width="0.6"/>
+        <rect x="8" y="8" width="44" height="44" class="fill-t-primary/15"/>
+        <circle cx="30" cy="30" r="13" class="fill-t-accent/25"/>
+        <circle cx="30" cy="30" r="4.5" class="fill-t-primary/70" stroke="none"/>
+        @foreach (range(0, 315, 45) as $a)
+            <path d="M{{ 30 + 15 * cos(deg2rad($a)) }} {{ 30 + 15 * sin(deg2rad($a)) }} L{{ 30 + 20 * cos(deg2rad($a)) }} {{ 30 + 20 * sin(deg2rad($a)) }}"/>
+        @endforeach
+        @for ($x = 58; $x < 118; $x += 12)
+            <path class="{{ intdiv($x - 58, 12) % 2 ? 'fill-t-accent/40' : 'fill-t-primary/30' }}" d="M{{ $x }} 12 h8 v8 h-8z M12 {{ $x }} h8 v8 h-8z"/>
+        @endfor
+        @break
+    @case('celestial')
+        <path d="M4 4 C30 6 70 4 116 2 M4 4 C6 30 4 70 2 116" stroke-width="0.8"/>
+        <path class="fill-t-accent/30" d="M42 12 A22 22 0 1 0 42 52 A16 16 0 1 1 42 12 Z"/>
+        <path class="fill-t-accent" stroke="none" d="M54 26 L56 32 L62 34 L56 36 L54 42 L52 36 L46 34 L52 32 Z"/>
+        <g class="fill-t-primary/60" stroke="none">
+            @foreach ([[78, 14, 1.8], [96, 22, 1.2], [110, 10, 1.5], [14, 78, 1.8], [22, 96, 1.2], [10, 110, 1.5], [64, 60, 1.2]] as [$x, $y, $r])
+                <circle cx="{{ $x }}" cy="{{ $y }}" r="{{ $r }}"/>
+            @endforeach
+        </g>
+        <path d="M78 14 L96 22 L110 10 M14 78 L22 96 L10 110" stroke-width="0.5" stroke-dasharray="2 2"/>
+        <path class="fill-t-accent/60" stroke="none" d="M86 40 L87 43 L90 44 L87 45 L86 48 L85 45 L82 44 L85 43 Z"/>
+        @break
+    @case('boho')
+        @foreach ([[0, 'fill-t-accent/30'], [10, 'fill-t-primary/20'], [20, 'fill-t-soft']] as [$i, $cls])
+            <path class="{{ $cls }}" d="M2 {{ 58 - $i }} A{{ 56 - $i }} {{ 56 - $i }} 0 0 0 {{ 58 - $i }} 2 L2 2 Z"/>
+        @endforeach
+        <path d="M2 58 A56 56 0 0 0 58 2 M2 48 A46 46 0 0 0 48 2 M2 38 A36 36 0 0 0 38 2"/>
+        @foreach ([[58, 2, 96, 18], [2, 58, 18, 96]] as [$x1, $y1, $x2, $y2])
+            <path d="M{{ $x1 }} {{ $y1 + 8 }} C{{ ($x1 + $x2) / 2 }} {{ ($y1 + $y2) / 2 + 6 }} {{ $x2 }} {{ $y2 }} {{ $x2 + 14 }} {{ $y2 + 2 }}"/>
+        @endforeach
+        @foreach (range(0, 6) as $i)
+            <path d="M{{ 66 + $i * 6 }} {{ 12 + $i * 1.8 }} l4 -7" stroke-width="0.8"/>
+            <path d="M{{ 12 + $i * 1.8 }} {{ 66 + $i * 6 }} l-7 4" stroke-width="0.8"/>
+        @endforeach
+        <circle class="fill-t-accent" stroke="none" cx="8" cy="8" r="3"/>
+        @break
+    @case('geometric')
+        <path d="M2 2 H118 M2 2 V118" stroke-width="1.4"/>
+        <path d="M2 2 L56 56"/>
+        <rect x="14" y="14" width="30" height="30" class="fill-t-accent/20"/>
+        <path d="M29 6 L52 29 L29 52 L6 29 Z"/>
+        <circle cx="29" cy="29" r="5" class="fill-t-primary/60" stroke="none"/>
+        <path d="M60 10 H100 M10 60 V100" stroke-width="0.8"/>
+        <path d="M60 18 H86 M18 60 V86" stroke-width="0.6"/>
+        <path class="fill-t-accent/60" stroke="none" d="M100 10 l4 -4 l4 4 l-4 4z M10 100 l-4 4 l4 4 l4 -4z"/>
+        <circle cx="70" cy="70" r="6" class="fill-t-accent/20"/>
+        @break
+    @case('ribbon')
+        <path d="M4 4 C30 14 64 4 116 6 M4 4 C14 30 4 64 6 116"/>
+        <path class="fill-t-accent/30" d="M30 30 C14 12 4 16 8 26 C4 36 14 40 30 30 Z M30 30 C12 14 16 4 26 8 C36 4 40 14 30 30 Z"/>
+        <path d="M30 30 C42 44 50 56 48 70 M30 30 C44 42 56 50 70 48"/>
+        <path class="fill-t-accent/30" d="M48 70 l-5 8 l6 -2 l2 6 z M70 48 l8 -5 l-2 6 l6 2 z"/>
+        <circle class="fill-t-primary/70" stroke="none" cx="30" cy="30" r="4"/>
+        @foreach ([84, 100] as $x)
+            <circle class="fill-t-accent/60" stroke="none" cx="{{ $x }}" cy="8" r="1.8"/>
+            <circle class="fill-t-accent/60" stroke="none" cx="8" cy="{{ $x }}" r="1.8"/>
+        @endforeach
+        @break
+    @case('lace')
+        <path class="fill-t-soft/70" stroke="none" d="M0 0 H70 C64 10 56 14 48 20 C36 30 30 36 20 48 C14 56 10 64 0 70 Z"/>
+        @for ($i = 0; $i < 6; $i++)
+            @php $t = $i / 5; $x = 70 - 50 * $t; $y = 50 * $t; @endphp
+            <circle cx="{{ $x }}" cy="{{ $y }}" r="7" class="fill-t-accent/15"/>
+            <circle cx="{{ $y }}" cy="{{ $x }}" r="7" class="fill-t-accent/15"/>
+        @endfor
+        <path d="M70 0 C64 10 56 14 48 20 C36 30 30 36 20 48 C14 56 10 64 0 70"/>
+        <path d="M2 2 H118 M2 2 V118" stroke-width="0.6"/>
+        <g transform="translate(24 24)">
+            <circle r="12" class="fill-t-accent/20"/>
+            @foreach (range(0, 300, 60) as $a)
+                <circle cx="{{ 12 * cos(deg2rad($a)) }}" cy="{{ 12 * sin(deg2rad($a)) }}" r="4"/>
+            @endforeach
+            <circle r="3" class="fill-t-primary/60" stroke="none"/>
+        </g>
+        @for ($x = 82; $x < 118; $x += 8)
+            <circle class="fill-t-accent/70" stroke="none" cx="{{ $x }}" cy="6" r="1"/>
+            <circle class="fill-t-accent/70" stroke="none" cx="6" cy="{{ $x }}" r="1"/>
+        @endfor
+        @break
+    @case('vine')
+        <path d="M4 4 C40 10 70 2 117 8"/>
+        <path d="M4 4 C10 40 2 70 8 117"/>
+        <path d="M20 20 C36 12 44 30 60 22 C70 17 72 8 66 6 M20 20 C12 36 30 44 22 60 C17 70 8 72 6 66"/>
+        @foreach ([[34, 6, 1], [64, 6, 1], [94, 8, 1]] as [$x, $y, $d])
+            <path class="fill-t-accent/30" d="M{{ $x }} {{ $y }} C{{ $x + 3 }} {{ $y + 10 }} {{ $x + 12 }} {{ $y + 12 }} {{ $x + 14 }} {{ $y + 9 }} C{{ $x + 11 }} {{ $y + 3 }} {{ $x + 5 }} {{ $y }} {{ $x }} {{ $y }}Z"/>
+            <path class="fill-t-accent/30" d="M{{ $y }} {{ $x }} C{{ $y + 10 }} {{ $x + 3 }} {{ $y + 12 }} {{ $x + 12 }} {{ $y + 9 }} {{ $x + 14 }} C{{ $y + 3 }} {{ $x + 11 }} {{ $y }} {{ $x + 5 }} {{ $y }} {{ $x }}Z"/>
+        @endforeach
+        <circle class="fill-t-accent/40" cx="20" cy="20" r="7"/>
+        <circle class="fill-t-primary/60" stroke="none" cx="20" cy="20" r="2.5"/>
+        <g class="fill-t-primary/50" stroke="none"><circle cx="66" cy="6" r="1.6"/><circle cx="6" cy="66" r="1.6"/></g>
+        @break
     @default
         <path d="M2 40 V2 H40" stroke-width="1.4"/>
         <path d="M9 56 V9 H56" stroke-width="0.6"/>

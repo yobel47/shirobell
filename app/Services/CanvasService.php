@@ -282,14 +282,16 @@ class CanvasService
     /** @return array<string, list<string>> */
     public function stickerKeys(): array
     {
-        $ornaments = ['floral', 'leaf', 'kawung', 'parang', 'cloud', 'lotus', 'tenun', 'songket', 'deco', 'star', 'wave', 'line'];
+        $ornaments = ['floral', 'leaf', 'kawung', 'parang', 'cloud', 'lotus', 'tenun', 'songket', 'deco', 'star', 'wave', 'line',
+            'dayak', 'toraja', 'celestial', 'boho', 'geometric', 'ribbon', 'lace', 'vine'];
 
         return [
             'corner' => $ornaments,
             'crown' => $ornaments,
             'divider' => $ornaments,
             'scene' => ['bouquet', 'wildflowers', 'eucalyptus', 'frangipani', 'gunungan', 'candi', 'masjid', 'pantai', 'sawah',
-                'rumah-gadang', 'joglo', 'pinisi', 'lampion', 'kota', 'pegunungan', 'taman', 'melati', 'bambu'],
+                'rumah-gadang', 'joglo', 'pinisi', 'lampion', 'kota', 'pegunungan', 'taman', 'melati', 'bambu',
+                'rumah-betang', 'tongkonan', 'bulan', 'pampas'],
         ];
     }
 
