@@ -53,7 +53,10 @@
         </div>
     </section>
 
-    <main id="mulai" class="mx-auto max-w-md bg-cg-cream shadow-2xl shadow-cg-rose/10 sm:my-0">
+    @include('themes.classic-gold.partials.desktop-panel')
+
+    {{-- On large screens the column docks right and the panel above fills the rest. --}}
+    <main id="mulai" class="relative z-10 mx-auto max-w-md bg-cg-cream shadow-2xl shadow-cg-rose/10 sm:my-0 lg:mr-0">
         {{-- Hero --}}
         <section class="relative px-6 pt-16 pb-14 text-center">
             <p class="tc-eyebrow">The Wedding of</p>

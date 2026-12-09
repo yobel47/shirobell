@@ -1,0 +1,263 @@
+@import 'tailwindcss' source(none);
+@import './craft.css';
+
+@source '../../views/themes/kartu-popup';
+@source '../../views/components/invitation';
+
+/* Kartu Pop-up: a folded card on a linen table. The cover swings up, the
+   camera tilts back and a paper garden stands up layer by layer: arch,
+   name plaque, hedge. Layered paper, cut-out shadows and "pop up" reveals.
+   Transform/opacity only. */
+@theme {
+    --font-sans: 'Josefin Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-serif: 'Bodoni Moda', ui-serif, Georgia, serif;
+    --font-script: 'Alex Brush', cursive;
+
+    --color-pu-cream: #fbf6ef;
+    --color-pu-blush: #f5dccd;
+    --color-pu-rose: #c76a50;
+    --color-pu-deep: #3d4a3a;
+    --color-pu-ink: #2f342f;
+    --color-pu-gold: #c99a58;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    --tc-primary: var(--color-pu-deep);
+    --tc-accent: var(--color-pu-rose);
+    --tc-ink: var(--color-pu-ink);
+    --tc-bg: var(--color-pu-cream);
+    --tc-soft: var(--color-pu-blush);
+    --tc-surface: #fffdf9;
+    --tc-on: #ffffff;
+    --pu-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --pu-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+    --pu-swing: cubic-bezier(0.6, 0.05, 0.3, 1);
+    --pu-paper: #fffdf9;
+    --pu-petal: color-mix(in oklab, var(--color-pu-rose) 45%, white);
+}
+
+/* Linen tablecloth. */
+.pu-linen {
+    background:
+        radial-gradient(90% 70% at 50% 45%, rgb(255 255 255 / 0.55), transparent 75%),
+        repeating-linear-gradient(0deg, rgb(0 0 0 / 0.025) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgb(0 0 0 / 0.025) 0 1px, transparent 1px 3px),
+        color-mix(in oklab, var(--color-pu-blush) 45%, var(--color-pu-cream));
+}
+
+.pu-sky-soft {
+    background:
+        radial-gradient(60% 40% at 50% 28%, color-mix(in oklab, var(--color-pu-gold) 22%, transparent), transparent 70%),
+        linear-gradient(180deg, color-mix(in oklab, var(--color-pu-blush) 70%, var(--color-pu-cream)), var(--color-pu-cream) 70%);
+}
+
+/* Paper cut-outs cast a soft shadow on what is behind them. */
+.pu-cut {
+    filter: drop-shadow(0 4px 5px rgb(40 30 20 / 0.22));
+}
+
+.pu-sheet {
+    background: var(--pu-paper);
+    box-shadow: 0 1px 0 rgb(0 0 0 / 0.04), 0 10px 24px -12px rgb(40 30 20 / 0.3);
+}
+
+/* Two more sheets peeking out behind, like a layered card. The paper
+   itself is drawn by ::after so the coloured sheets can sit beneath it. */
+.pu-stack {
+    isolation: isolate;
+    background: none;
+    box-shadow: none;
+}
+
+.pu-stack::before,
+.pu-stack::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+.pu-stack::before {
+    z-index: -2;
+    background: var(--color-pu-blush);
+    rotate: -2.2deg;
+    box-shadow: 6px 8px 0 var(--pu-petal), 0 12px 24px -12px rgb(40 30 20 / 0.35);
+}
+
+.pu-stack::after {
+    z-index: -1;
+    background: var(--pu-paper);
+    box-shadow: 0 10px 24px -12px rgb(40 30 20 / 0.3);
+}
+
+/* ------------------------------------------------------------ Card */
+
+.pu-cover-section {
+    overflow: hidden;
+    contain: strict;
+}
+
+.pu-scene {
+    perspective: 1100px;
+    transition: scale 1s var(--pu-ease) 2.2s, translate 1s var(--pu-ease) 2.2s;
+}
+
+.pu-card {
+    --w: min(78vw, 19rem, 42svh);
+    --h: calc(var(--w) * 0.8);
+    position: relative;
+    width: var(--w);
+    height: var(--h);
+    transform-style: preserve-3d;
+    transform: rotateX(20deg);
+    transition: transform 1.6s var(--pu-swing) 0.15s, translate 1.6s var(--pu-swing) 0.15s;
+}
+
+.pu-base {
+    position: absolute;
+    inset: 0;
+    border-radius: 0 0 3px 3px;
+    background:
+        linear-gradient(180deg, rgb(0 0 0 / 0.08), transparent 10%),
+        radial-gradient(80% 60% at 50% 30%, color-mix(in oklab, var(--color-pu-deep) 10%, transparent), transparent 70%),
+        var(--pu-paper);
+    box-shadow: 0 30px 40px -20px rgb(40 30 20 / 0.45);
+}
+
+/* A pop-up piece hinged on the base at --row (fraction of the depth). */
+.pu-pop {
+    position: absolute;
+    left: calc((1 - var(--lw)) * 50%);
+    width: calc(var(--lw) * 100%);
+    height: calc(var(--lh) * var(--h));
+    top: calc((var(--row) - var(--lh)) * var(--h));
+    transform-origin: 50% 100%;
+    transform: rotateX(0deg);
+    opacity: 0;
+    filter: drop-shadow(0 -2px 3px rgb(40 30 20 / 0.18));
+    transition: transform 1.2s var(--pu-spring) calc(0.5s + var(--d)), opacity 0.2s ease calc(0.45s + var(--d));
+}
+
+.pu-plaque {
+    background: var(--pu-paper);
+    border-radius: 50% 50% 6px 6px / 28% 28% 6px 6px;
+    box-shadow: inset 0 0 0 3px var(--pu-paper), inset 0 0 0 4px color-mix(in oklab, var(--color-pu-gold) 70%, transparent);
+}
+
+.pu-cover {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 100%;
+    transform-style: preserve-3d;
+    transform: translateZ(4px) rotateX(-180deg);
+    transition: transform 1.3s var(--pu-swing) 0.1s;
+}
+
+.pu-side {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    backface-visibility: hidden;
+    border-radius: 3px 3px 0 0;
+}
+
+.pu-sky {
+    background:
+        radial-gradient(70% 50% at 50% 35%, rgb(255 255 255 / 0.6), transparent 70%),
+        linear-gradient(180deg, color-mix(in oklab, var(--color-pu-blush) 80%, var(--color-pu-rose)), var(--color-pu-blush) 55%, var(--color-pu-cream));
+}
+
+.pu-front {
+    transform: rotateX(180deg);
+    border-radius: 0 0 3px 3px;
+    background:
+        radial-gradient(80% 70% at 50% 50%, rgb(255 255 255 / 0.9), transparent 80%),
+        var(--pu-paper);
+    box-shadow: inset 0 0 0 6px var(--pu-paper), inset 0 0 0 7px color-mix(in oklab, var(--color-pu-gold) 60%, transparent);
+}
+
+/* ---------------------------------------------------------- Opening */
+
+.pu-cover-section.is-open .pu-chrome {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.pu-cover-section.is-open .pu-cover { transform: translateZ(0) rotateX(-90deg); }
+
+/* The camera leans back so the garden stands up toward us. */
+.pu-cover-section.is-open .pu-card {
+    transform: rotateX(56deg);
+    translate: 0 60%;
+}
+
+.pu-cover-section.is-open .pu-pop {
+    transform: rotateX(-90deg);
+    opacity: 1;
+}
+
+.pu-cover-section.is-open .pu-scene {
+    scale: 1.55;
+    translate: 0 1svh;
+}
+
+.pu-cover-section.is-open {
+    opacity: 0;
+    transition: opacity 0.7s ease 2.65s;
+}
+
+/* ------------------------------------------------------------- Page */
+
+.pu-hero-in {
+    opacity: 0;
+    translate: 0 16px;
+}
+
+.pu-open .pu-hero-in {
+    opacity: 1;
+    translate: 0 0;
+    transition: opacity 1s ease, translate 1.2s var(--pu-ease);
+    transition-delay: calc(2.85s + var(--i, 0) * 120ms);
+}
+
+/* Scroll reveal: stands up from its bottom edge, like a pop-up piece. */
+.pu-r {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-75deg);
+    transform-origin: 50% 100%;
+}
+
+.pu-in {
+    opacity: 1;
+    transform-origin: 50% 100%;
+    transition: opacity 0.5s ease, transform 1.1s var(--pu-spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pu-scene,
+    .pu-card,
+    .pu-cover,
+    .pu-pop,
+    .pu-cover-section,
+    .pu-in,
+    .pu-open .pu-hero-in {
+        transition: none !important;
+    }
+
+    .pu-r,
+    .pu-hero-in {
+        opacity: 1;
+        transform: none;
+        translate: none;
+    }
+}
